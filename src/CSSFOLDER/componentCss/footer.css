@@ -1,0 +1,129 @@
+/* footer.css */
+
+.footer {
+    background-color: var(--secondary-bg); /* Slightly different from main bg */
+    border-top: 1px solid var(--border-color);
+    padding: 60px 0 20px 0;
+    margin-top: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* Mobile: 1 Column */
+    gap: 40px;
+}
+
+/* Tablet & Desktop Layout */
+@media (min-width: 768px) {
+    .footer-container {
+        grid-template-columns: 2fr 1fr 1.5fr; /* Dynamic column widths */
+    }
+}
+
+.footer-column h3 {
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.footer-logo span {
+    color: var(--accent-color);
+}
+
+.footer-desc {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* Newsletter Input */
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.newsletter-form button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* footer.css additions */
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+/* Style for the Active Link in Footer */
+.footer-column ul li a.footer-active {
+    color: var(--accent-color);
+    font-weight: 600;
+    padding-left: 12px; /* Make room for the indicator */
+}
+
+/* Subtle indicator (like a dot) for active footer link */
+.footer-column ul li a.footer-active::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+}
+
+.footer-column ul li a:hover {
+    color: var(--accent-color);
+    transform: translateX(5px); /* Slight slide effect on hover */
+}

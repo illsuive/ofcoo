@@ -1,0 +1,171 @@
+/* --- Header & Navbar Core --- */
+.header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+}
+
+/* --- Logo Styling --- */
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-color);
+    letter-spacing: -1px;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+/* --- Navigation Links (Desktop) --- */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    padding: 8px 0;
+    position: relative;
+}
+
+/* Active Link Highlight */
+.nav-links li a.active-link {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.nav-links li a.active-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+}
+
+/* --- Actions (Toggle & Hamburger) --- */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.theme-toggle {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none; /* Hidden on desktop */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+/* --- Mobile View (Responsive Breakpoint) --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 70px; /* Height of the navbar */
+        right: -100%; /* Hidden by default */
+        width: 70%; /* Sidebar width */
+        height: calc(100vh - 70px);
+        background-color: var(--card-bg);
+        flex-direction: column;
+        padding-top: 50px;
+        gap: 30px;
+        transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+
+    .nav-links.nav-active {
+        right: 0; /* Slide in */
+    }
+
+    .nav-links li a {
+        font-size: 1.2rem;
+    }
+}
+
+:root {
+    /* Premium Light Mode - "Cloud & Ink" */
+    --bg-color: #fcfcfd;           /* Very soft off-white */
+    --secondary-bg: #f3f4f6;       /* Soft grey for sections */
+    --card-bg: #ffffff;
+    --text-color: #111827;         /* Deep Ink Grey (Better than pure black) */
+    --text-muted: #6b7280;         /* Soft slate for descriptions */
+    
+    /* Branding Colors */
+    --accent-color: #6366f1;       /* Electric Indigo (Modern & Energetic) */
+    --accent-hover: #4f46e5;
+    --border-color: #e5e7eb;
+    
+    /* Effects */
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark'] {
+    /* Midnight Mode - "Deep Space" */
+    --bg-color: #0b0f1a;           /* Rich Midnight Blue-Black */
+    --secondary-bg: #161b2a;       /* Lighter navy for contrast */
+    --card-bg: #111827;            /* Deep slate for cards */
+    --text-color: #f9fafb;         /* Crisp white-grey */
+    --text-muted: #9ca3af;         /* Muted silver */
+    
+    /* Branding Colors */
+    --accent-color: #818cf8;       /* Lighter Indigo for dark mode visibility */
+    --accent-hover: #a5b4fc;
+    --border-color: #1f2937;
+    
+    /* Effects */
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,64 @@
+/* App.css */
+
+/* 1. The Layout Fix (Sticky Footer) */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Takes full screen height */
+    background-color: var(--bg-color);
+    transition: background-color 0.4s ease;
+}
+
+.content-area {
+    flex: 1; /* Pushes footer down by taking all available space */
+    padding-bottom: 50px; /* Space before footer starts */
+}
+
+/* 2. Global Transitions & Smoothness */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; /* Prevents unwanted horizontal scroll on mobile */
+}
+
+/* 3. Global Loading State (For MoonStore) */
+.loader {
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* 4. Custom Selection Color (Matching your Indigo theme) */
+::selection {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* 5. Scrollbar Styling (Premium Touch) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
