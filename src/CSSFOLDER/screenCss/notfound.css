@@ -1,0 +1,100 @@
+/* notfound.css */
+
+.notfound-container {
+    height: 80vh; /* Keeps it within the App layout between Header & Footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bg-color);
+}
+
+.notfound-content {
+    max-width: 500px;
+    position: relative;
+}
+
+.error-code {
+    font-size: clamp(6rem, 15vw, 10rem);
+    font-weight: 900;
+    color: var(--text-color);
+    line-height: 1;
+    margin-bottom: 10px;
+    opacity: 0.1; /* Large subtle background text */
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: 0;
+}
+
+.error-circle {
+    width: 120px;
+    height: 120px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+    position: relative;
+    z-index: 1;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation for the indigo circle */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.notfound-content h2 {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.notfound-content p {
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+.back-home-btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.back-home-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 480px) {
+    .notfound-content h2 {
+        font-size: 1.5rem;
+    }
+    .back-home-btn {
+        width: 100%;
+        padding: 12px;
+    }
+}

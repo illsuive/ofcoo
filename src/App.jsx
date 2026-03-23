@@ -10,6 +10,8 @@ import Footer from './component/Footer';
 const HomeScreen = lazy(() => import('./screen/Home.jsx'));
 const ServiceScreen = lazy(() => import('./screen/Service.jsx'));
 const ContactScreen = lazy(() => import('./screen/Contact.jsx'));
+const NotFound = lazy(() => import('./screen/NotFound.jsx'));
+
 
 // 3. Simple Loading Component for the transition
 const PageLoader = () => (
@@ -31,6 +33,7 @@ function App() {
             <Route path='/' element={<HomeScreen />} />
             <Route path='/services' element={<ServiceScreen />} />
             <Route path='/contact' element={<ContactScreen />} />
+            <Route path='*' element={<NotFound />} />
           </Routes>
         </main>
       </Suspense>
